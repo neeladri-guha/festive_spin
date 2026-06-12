@@ -259,54 +259,128 @@ tbody td:nth-child(5){color:var(--muted);font-size:.82rem}
 // ═══════════════════════════════════════
 //  PRIZES
 // ═══════════════════════════════════════
+// const PRIZES = [
+//   { label:"10% OFF ",      icon:"🏷️", color:"#e94f7c" },
+//   { label:"2 Dharitri PDW",  icon:"☕",  color:"#f7c948" },
+//   { label:"Better luck next time",      icon:"🎁",  color:"#8b2bd1" },
+//   { label:"Try Again",    icon:"🔄",  color:"#444466" },
+//   { label:"Amenity Batch", icon:"🍰",  color:"#4fc3f7" },
+//   { label:"Tshirt",      icon:"🔥",  color:"#e8700a" },
+//   { label:"10% OFF ",   icon:"🥤",  color:"#2eb86b" },
+//   { label:"Spin Again",   icon:"🎡",  color:"#5c8cff" },
+//   { label:"Saplings",      icon:"🏷️", color:"#e94f7c" },
+//   { label:"Pen",      icon:"🏷️", color:"444466" },
+
+
+
+// ];
 const PRIZES = [
-  { label:"10% OFF Dharitri Water Purifiers",      icon:"🏷️", color:"#e94f7c" },
-  { label:"2 Dharitri PDW",  icon:"☕",  color:"#f7c948" },
-  { label:"Better luck next time",      icon:"🎁",  color:"#8b2bd1" },
-  { label:"Try Again",    icon:"🔄",  color:"#444466" },
-  { label:"Amenity Batch", icon:"🍰",  color:"#4fc3f7" },
-  { label:"Tshirt",      icon:"🔥",  color:"#e8700a" },
-  { label:"10% off on Kitchen Chimnneys",   icon:"🥤",  color:"#2eb86b" },
-  { label:"Spin Again",   icon:"🎡",  color:"#5c8cff" },
-  { label:"Saplings",      icon:"🏷️", color:"#e94f7c" },
-  { label:"Pen",      icon:"🏷️", color:"444466" },
-
-
-
+  { label:"10% OFF on \nDharitri\n products", icon:"🏷️", color:"#e94f7c" },
+  { label:"2 Dharitri\nPDW", icon:"☕", color:"#f7c948" },
+  { label:"Better luck\nnext time", icon:"🎁", color:"#8b2bd1" },
+  { label:"Try\nAgain", icon:"🔄", color:"#444466" },
+  { label:"Amenity\nBatch", icon:"🍰", color:"#4fc3f7" },
+  { label:"T\nshirt", icon:"🔥", color:"#e8700a" },
+  { label:"10% \nOFF", icon:"🥤", color:"#2eb86b" },
+  { label:"Spin\nAgain", icon:"🎡", color:"#5c8cff" },
+  { label:"Saplings", icon:"🏷️", color:"#e94f7c" },
+  { label:"Pen", icon:"🏷️", color:"#444466" },
+  { label:"Amenity\nShow-piece", icon:"🍰", color:"#4fc3f6" }
 ];
+
+
+
 const SLICE = (2 * Math.PI) / PRIZES.length;
 
 // ═══════════════════════════════════════
 //  WHEEL CANVAS
 // ═══════════════════════════════════════
+// const canvas = document.getElementById("wheel-canvas");
+// const ctx    = canvas.getContext("2d");
+// const SIZE   = canvas.width, CX = SIZE/2, CY = SIZE/2, R = CX - 8;
+
+// function drawWheel(angle) {
+//   ctx.clearRect(0,0,SIZE,SIZE);
+//   PRIZES.forEach(function(p,i) {
+//     var s=angle+i*SLICE, e=s+SLICE, m=s+SLICE/2;
+//     ctx.beginPath(); ctx.moveTo(CX,CY); ctx.arc(CX,CY,R,s,e); ctx.closePath();
+//     ctx.fillStyle=p.color; ctx.fill();
+//     ctx.strokeStyle="rgba(0,0,0,.3)"; ctx.lineWidth=2; ctx.stroke();
+//     ctx.save(); ctx.translate(CX,CY); ctx.rotate(m);
+//     ctx.textAlign="right"; ctx.textBaseline="middle";
+//     ctx.font=Math.floor(SIZE*.057)+"px serif";
+//     // ctx.fillText(p.icon,R-16,0);
+//     prize.label.split("\n").forEach((line, i) => {
+//   ctx.fillText(line, x, y + i * 18);
+// });
+//     ctx.font="bold "+Math.floor(SIZE*.044)+"px Segoe UI,sans-serif";
+//     ctx.fillStyle="#fff"; ctx.shadowColor="rgba(0,0,0,.5)"; ctx.shadowBlur=4;
+//     // ctx.fillText(p.label,R-52,0);
+//     prize.label.split("\n").forEach((line, i) => {
+//   ctx.fillText(line, x, y + i * 18);
+// });   
+//     ctx.restore();
+//   });
+//   var g=ctx.createRadialGradient(CX,CY,4,CX,CY,32);
+//   g.addColorStop(0,"#fff"); g.addColorStop(1,"#ccc");
+//   ctx.beginPath(); ctx.arc(CX,CY,32,0,2*Math.PI);
+//   ctx.fillStyle=g; ctx.shadowColor="rgba(0,0,0,.4)"; ctx.shadowBlur=8; ctx.fill();
+//   ctx.shadowBlur=0; ctx.strokeStyle="#fff"; ctx.lineWidth=3; ctx.stroke();
+// }
+// drawWheel(0);
 const canvas = document.getElementById("wheel-canvas");
 const ctx    = canvas.getContext("2d");
 const SIZE   = canvas.width, CX = SIZE/2, CY = SIZE/2, R = CX - 8;
 
+
+// PASTE NEW drawWheel HERE
+
 function drawWheel(angle) {
   ctx.clearRect(0,0,SIZE,SIZE);
-  PRIZES.forEach(function(p,i) {
-    var s=angle+i*SLICE, e=s+SLICE, m=s+SLICE/2;
-    ctx.beginPath(); ctx.moveTo(CX,CY); ctx.arc(CX,CY,R,s,e); ctx.closePath();
-    ctx.fillStyle=p.color; ctx.fill();
-    ctx.strokeStyle="rgba(0,0,0,.3)"; ctx.lineWidth=2; ctx.stroke();
-    ctx.save(); ctx.translate(CX,CY); ctx.rotate(m);
-    ctx.textAlign="right"; ctx.textBaseline="middle";
-    ctx.font=Math.floor(SIZE*.057)+"px serif";
-    ctx.fillText(p.icon,R-16,0);
-    ctx.font="bold "+Math.floor(SIZE*.044)+"px Segoe UI,sans-serif";
-    ctx.fillStyle="#fff"; ctx.shadowColor="rgba(0,0,0,.5)"; ctx.shadowBlur=4;
-    ctx.fillText(p.label,R-52,0);
-    ctx.restore();
-  });
-  var g=ctx.createRadialGradient(CX,CY,4,CX,CY,32);
-  g.addColorStop(0,"#fff"); g.addColorStop(1,"#ccc");
-  ctx.beginPath(); ctx.arc(CX,CY,32,0,2*Math.PI);
-  ctx.fillStyle=g; ctx.shadowColor="rgba(0,0,0,.4)"; ctx.shadowBlur=8; ctx.fill();
-  ctx.shadowBlur=0; ctx.strokeStyle="#fff"; ctx.lineWidth=3; ctx.stroke();
-}
-drawWheel(0);
 
+  PRIZES.forEach(function(p,i) {
+
+    var s = angle + i * SLICE;
+    var e = s + SLICE;
+    var m = s + SLICE/2;
+
+    ctx.beginPath();
+    ctx.moveTo(CX,CY);
+    ctx.arc(CX,CY,R,s,e);
+    ctx.closePath();
+
+    ctx.fillStyle = p.color;
+    ctx.fill();
+
+    ctx.strokeStyle="rgba(0,0,0,.3)";
+    ctx.lineWidth=2;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(CX,CY);
+    ctx.rotate(m);
+
+    ctx.textAlign="right";
+    ctx.textBaseline="middle";
+
+    ctx.font = Math.floor(SIZE*.057)+"px serif";
+    ctx.fillText(p.icon,R-15,-18);
+
+    ctx.font="bold "+Math.floor(SIZE*.042)+"px Segoe UI,sans-serif";
+    ctx.fillStyle="#fff";
+
+    let lines = p.label.split("\n");
+
+    lines.forEach(function(line,index){
+      ctx.fillText(line,R-55,index*16-8);
+    });
+
+    ctx.restore();
+
+  });
+}
+
+drawWheel(0);
 // ═══════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════
